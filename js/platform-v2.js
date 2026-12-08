@@ -52,7 +52,9 @@
       btnTrainingLogout: "Sair",
       tabUsers: "Gestão de Usuários",
       tabMetrics: "Métricas & Auditoria",
+      tabAudit: "Trilha de Auditoria & Monitoramento",
       tabSecurity: "Segurança & Backup",
+      tabBackup: "Banco de Dados & Backup",
       kpiTotal: "Total de Usuários",
       kpiActive: "Usuários Aprovados",
       kpiPending: "Pendentes de Análise",
@@ -61,17 +63,34 @@
       kpiAlerts: "Incidentes / Bloqueios",
       searchPlaceholder: "Buscar por nome, e-mail ou concessionária...",
       filterStatusAll: "Todos os Status",
+      filterAll: "Todos os Status",
       filterStatusPending: "Pendentes",
+      filterPending: "Pendentes",
       filterStatusApproved: "Aprovados",
+      filterApproved: "Aprovados",
       filterStatusBlocked: "Bloqueados",
+      filterBlocked: "Bloqueados",
       filterStatusRejected: "Reprovados",
+      filterRejected: "Reprovados",
       btnAddUser: "+ Adicionar Usuário",
       colUser: "Usuário",
+      thUser: "Usuário",
       colDealer: "Concessionária",
+      thDealer: "Concessionária / Cargo",
       colDate: "Data de Cadastro",
+      thCreated: "Data de Cadastro",
+      thLastAccess: "Último Acesso",
       colRole: "Perfil",
       colStatus: "Status",
+      thStatus: "Status",
       colActions: "Ações",
+      thActions: "Ações Administrativas",
+      auditDescription: "Trilha de eventos de segurança e acessos em tempo real.",
+      btnExportCsv: "Exportar CSV",
+      backupExportTitle: "Exportar Base Completa",
+      backupExportDesc: "Gere uma cópia de segurança em formato JSON com todos os cadastros, status de aprovação e histórico de auditoria.",
+      btnDownloadJson: "Baixar Backup JSON",
+      errSupabaseOffline: "Não foi possível conectar ao servidor de autenticação (Supabase). Verifique sua conexão ou contate dealerdevelopmentnhce@newholland.com.",
       btnApprove: "Aprovar",
       btnReject: "Reprovar",
       btnUnblock: "Desbloquear",
@@ -155,7 +174,9 @@
       btnTrainingLogout: "Salir",
       tabUsers: "Gestión de Usuarios",
       tabMetrics: "Métricas y Auditoría",
+      tabAudit: "Auditoría y Monitoreo",
       tabSecurity: "Seguridad y Copia de Seguridad",
+      tabBackup: "Base de Datos y Respaldo",
       kpiTotal: "Total de Usuarios",
       kpiActive: "Usuarios Aprobados",
       kpiPending: "Pendientes de Análisis",
@@ -164,17 +185,34 @@
       kpiAlerts: "Incidentes / Bloqueos",
       searchPlaceholder: "Buscar por nombre, correo o concesionario...",
       filterStatusAll: "Todos los Estados",
+      filterAll: "Todos los Estados",
       filterStatusPending: "Pendientes",
+      filterPending: "Pendientes",
       filterStatusApproved: "Aprobados",
+      filterApproved: "Aprobados",
       filterStatusBlocked: "Bloqueados",
+      filterBlocked: "Bloqueados",
       filterStatusRejected: "Rechazados",
+      filterRejected: "Rechazados",
       btnAddUser: "+ Agregar Usuario",
       colUser: "Usuario",
+      thUser: "Usuario",
       colDealer: "Concesionario",
+      thDealer: "Concesionario / Cargo",
       colDate: "Fecha de Registro",
+      thCreated: "Fecha de Registro",
+      thLastAccess: "Último Acceso",
       colRole: "Perfil",
       colStatus: "Estado",
+      thStatus: "Estado",
       colActions: "Acciones",
+      thActions: "Acciones Administrativas",
+      auditDescription: "Registro de eventos de seguridad y accesos en tiempo real.",
+      btnExportCsv: "Exportar CSV",
+      backupExportTitle: "Exportar Base Completa",
+      backupExportDesc: "Genere una copia de seguridad en formato JSON con todos los registros, estados de aprobación e historial de auditoría.",
+      btnDownloadJson: "Descargar Respaldo JSON",
+      errSupabaseOffline: "No fue posible conectar con el servidor de autenticación (Supabase). Verifique su conexión o contacte a dealerdevelopmentnhce@newholland.com.",
       btnApprove: "Aprobar",
       btnReject: "Rechazar",
       btnUnblock: "Desbloquear",
@@ -258,7 +296,9 @@
       btnTrainingLogout: "Logout",
       tabUsers: "User Management",
       tabMetrics: "Metrics & Audit",
+      tabAudit: "Audit Trail & Monitoring",
       tabSecurity: "Security & Backup",
+      tabBackup: "Database & Backup",
       kpiTotal: "Total Users",
       kpiActive: "Approved Users",
       kpiPending: "Pending Review",
@@ -267,17 +307,34 @@
       kpiAlerts: "Security Incidents",
       searchPlaceholder: "Search by name, email or dealership...",
       filterStatusAll: "All Statuses",
+      filterAll: "All Statuses",
       filterStatusPending: "Pending",
+      filterPending: "Pending",
       filterStatusApproved: "Approved",
+      filterApproved: "Approved",
       filterStatusBlocked: "Blocked",
+      filterBlocked: "Blocked",
       filterStatusRejected: "Rejected",
+      filterRejected: "Rejected",
       btnAddUser: "+ Add User",
       colUser: "User",
+      thUser: "User",
       colDealer: "Dealership",
+      thDealer: "Dealership / Position",
       colDate: "Registration Date",
+      thCreated: "Registration Date",
+      thLastAccess: "Last Access",
       colRole: "Role",
       colStatus: "Status",
+      thStatus: "Status",
       colActions: "Actions",
+      thActions: "Administrative Actions",
+      auditDescription: "Real-time security and access event trail.",
+      btnExportCsv: "Export CSV",
+      backupExportTitle: "Export Full Database",
+      backupExportDesc: "Generate a JSON backup file with all registrations, approval statuses, and audit history.",
+      btnDownloadJson: "Download JSON Backup",
+      errSupabaseOffline: "Could not connect to the authentication server (Supabase). Please check your network or contact dealerdevelopmentnhce@newholland.com.",
       btnApprove: "Approve",
       btnReject: "Reject",
       btnUnblock: "Unblock",
@@ -319,6 +376,7 @@
   let activeTheme = localStorage.getItem('nh_theme') || 'dark';
   let activeViewId = 'view-login';
   let cachedAdminUsers = [];
+  let currentSessionData = null;
 
   function tr(key, params = {}) {
     const dict = I18N_DICT[activeLang] || I18N_DICT['pt'];
@@ -393,7 +451,29 @@
     }
   }
 
-  function showView(viewId) {
+  async function showView(viewId) {
+    // Guardião de rotas SPA: impede acesso não autenticado ao treinamento ou painel ADM
+    if (viewId === 'view-training' || viewId === 'view-admin') {
+      if (!window.NHSupabase) {
+        viewId = 'view-login';
+      } else {
+        const sessionData = currentSessionData || await window.NHSupabase.getCurrentSession();
+        if (!sessionData || !sessionData.isApproved) {
+          viewId = 'view-login';
+        } else if (viewId === 'view-admin' && !sessionData.isAdmin) {
+          viewId = 'view-training';
+        } else {
+          currentSessionData = sessionData;
+          window.currentPanUserId = sessionData.user?.id || sessionData.user?.email || 'anon';
+          const btnAdminBack = document.getElementById('btn-training-admin-back');
+          if (btnAdminBack) {
+            if (sessionData.isAdmin) btnAdminBack.classList.remove('hidden');
+            else btnAdminBack.classList.add('hidden');
+          }
+        }
+      }
+    }
+
     activeViewId = viewId;
     const views = ['view-login', 'view-cadastro', 'view-admin', 'view-training'];
     
@@ -496,9 +576,20 @@
 
       showAlert('login', tr('msgLoginSuccess'), false);
 
+      const profile = res.profile || {};
+      const role = (profile.role || '').toLowerCase();
+      currentSessionData = {
+        session: res.session,
+        user: res.user,
+        profile: profile,
+        status: 'approved',
+        role: role || 'user',
+        isApproved: true,
+        isAdmin: role === 'admin'
+      };
+      window.currentPanUserId = res.user?.id || profile.id || email;
+
       setTimeout(() => {
-        const profile = res.profile || {};
-        const role = (profile.role || '').toLowerCase();
         if (role === 'admin') {
           showView('view-admin');
         } else {
@@ -583,6 +674,8 @@
 
   // 3. LOGOUT
   async function handleLogout() {
+    currentSessionData = null;
+    window.currentPanUserId = null;
     if (window.NHSupabase) {
       await window.NHSupabase.signOut();
     }
@@ -876,11 +969,30 @@
     const email = (document.getElementById('forgot-email')?.value || '').trim();
     if (!email) return;
 
-    if (window.NHSupabase) {
-      await window.NHSupabase.resetPassword(email);
+    const btn = document.getElementById('btn-forgot-submit');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> ${tr('btnSendRecovery')}`;
     }
-    alert(tr('msgForgotSent'));
-    closeForgotPasswordModal();
+
+    try {
+      if (window.NHSupabase) {
+        const res = await window.NHSupabase.resetPassword(email);
+        if (!res.success) {
+          alert(res.error || tr('errSupabaseOffline'));
+          return;
+        }
+      }
+      alert(tr('msgForgotSent'));
+      closeForgotPasswordModal();
+    } catch (err) {
+      alert(err.message || tr('errSupabaseOffline'));
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = tr('btnSendRecovery');
+      }
+    }
   }
 
   /* ==========================================================================
@@ -1067,19 +1179,23 @@
     }
 
     if (window.NHSupabase) {
-      const sessionData = await window.NHSupabase.getCurrentSession();
-      if (sessionData && sessionData.isApproved) {
-        if (sessionData.isAdmin) {
-          showView('view-admin');
-        } else {
-          showView('view-training');
+      try {
+        const sessionData = await window.NHSupabase.getCurrentSession();
+        if (sessionData && sessionData.isApproved) {
+          currentSessionData = sessionData;
+          window.currentPanUserId = sessionData.user?.id || sessionData.user?.email || 'anon';
+          if (sessionData.isAdmin) {
+            showView('view-admin');
+          } else {
+            showView('view-training');
+          }
+          return;
         }
-      } else {
-        showView('view-login');
+      } catch (e) {
+        console.warn('[Boot] Sessão indisponível ou servidor offline:', e);
       }
-    } else {
-      showView('view-login');
     }
+    showView('view-login');
   }
 
   if (document.readyState === 'loading') {

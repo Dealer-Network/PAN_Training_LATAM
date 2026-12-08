@@ -552,7 +552,7 @@ body.theme-light .nh-machinery-pan {
                 <i class="fa-solid fa-lock text-[10px]"></i> <span data-i18n="secureHttps">Ambiente Seguro HTTPS</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-nhyellow-500/10 text-nhyellow-500 border border-nhyellow-500/20">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i> <span data-i18n="shaActive">Prote&ccedil;&atilde;o SHA-256 Ativa</span>
+                <i class="fa-solid fa-shield-halved text-[10px]"></i> <span data-i18n="shaActive">Supabase Auth &amp; RLS Ativo</span>
             </span>
         </div>
 
@@ -633,7 +633,7 @@ body.theme-light .nh-machinery-pan {
                     <span data-i18n="rememberEmail">Lembrar meu e-mail</span>
                 </label>
                 <span class="flex items-center gap-1 text-[11px] text-slate-500">
-                    <i class="fa-solid fa-info-circle text-[10px]"></i> <span data-i18n="maxAttempts">M&aacute;x. 5 tentativas</span>
+                    <i class="fa-solid fa-shield-halved text-[10px] text-emerald-400"></i> <span data-i18n="maxAttempts">Autentica&ccedil;&atilde;o Segura</span>
                 </span>
             </div>
 
@@ -926,10 +926,6 @@ body.theme-light .nh-machinery-pan {
                     <i class="fa-solid fa-file-csv text-emerald-400"></i>
                     <span data-i18n="btnExportCsv">Exportar CSV</span>
                 </button>
-                <button type="button" onclick="window.clearAuditLogs()" class="nh-btn-secondary px-3 py-1.5 rounded-lg text-xs text-rose-400 border-rose-500/30 hover:bg-rose-500/10 flex items-center space-x-1.5">
-                    <i class="fa-solid fa-trash-can"></i>
-                    <span data-i18n="btnClearLogs">Limpar Logs</span>
-                </button>
             </div>
         </div>
 
@@ -955,18 +951,17 @@ body.theme-light .nh-machinery-pan {
             </div>
 
             <div class="nh-glass-card rounded-2xl p-6 border border-white/10 space-y-4">
-                <div class="flex items-center space-x-3 text-cyan-400">
-                    <i class="fa-solid fa-file-import text-xl"></i>
-                    <h3 class="text-base font-bold font-heading text-white" data-i18n="backupImportTitle">Restaurar Base de Dados</h3>
+                <div class="flex items-center space-x-3 text-emerald-400">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                    <h3 class="text-base font-bold font-heading text-white">Governan&ccedil;a Supabase &amp; RLS</h3>
                 </div>
-                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="backupImportDesc">
-                    Carregue um arquivo JSON de backup previamente exportado para restaurar ou sincronizar o banco de dados.
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Os dados de usu&aacute;rios, permiss&otilde;es e logs de auditoria s&atilde;o protegidos por Row Level Security (RLS) no PostgreSQL do Supabase. Redefini&ccedil;&otilde;es de senha s&atilde;o processadas exclusivamente via Edge Function autenticada.
                 </p>
-                <label class="nh-btn-secondary px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 cursor-pointer w-fit">
-                    <i class="fa-solid fa-upload"></i>
-                    <span data-i18n="btnUploadJson">Selecionar Arquivo JSON</span>
-                    <input type="file" accept=".json" onchange="window.importFullDatabaseJson(event)" class="hidden">
-                </label>
+                <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">RLS: ATIVO</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-nhyellow-500/10 text-nhyellow-500 border border-nhyellow-500/20">Edge Function: admin-reset-password</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1053,6 +1048,12 @@ body.theme-light .nh-machinery-pan {
                 <span id="theme-text" class="hidden sm:inline font-heading font-extrabold uppercase text-[11px]">Modo Oscuro</span>
             </button>
 
+            <!-- BOTÃO VOLTAR AO PAINEL ADM (EXIBIDO APENAS PARA ADMINS) -->
+            <button type="button" onclick="window.showView('view-admin')" id="btn-training-admin-back" class="hidden bg-nhdark-850 hover:bg-nhyellow-500/20 text-nhyellow-500 border border-nhyellow-500/40 px-3 py-1.5 rounded-full text-xs font-bold transition duration-300 flex items-center space-x-1.5 shadow-md active:scale-95 cursor-pointer" title="Painel ADM">
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+                <span class="hidden sm:inline font-heading font-extrabold uppercase text-[11px]">ADM</span>
+            </button>
+
             <!-- BOTON SAIR / LOGOUT -->
             <button type="button" onclick="window.handleLogout()" id="btn-training-logout" class="bg-nhdark-850 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 border border-rose-500/40 px-3 py-1.5 rounded-full text-xs font-bold transition duration-300 flex items-center space-x-1.5 shadow-md active:scale-95 cursor-pointer" title="Sair do Treinamento" data-i18n-title="btnTrainingLogout">
                 <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
@@ -1078,6 +1079,17 @@ body.theme-light .nh-machinery-pan {
                 <button type="button" onclick="closeMobileMenu()" class="md:hidden text-slate-400 hover:text-white p-1 rounded-lg focus:outline-none cursor-pointer" title="Cerrar Menu" aria-label="Cerrar Menu">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
+            </div>
+        </div>
+
+        <!-- BARRA DE PROGRESSO DO TREINAMENTO -->
+        <div id="training-progress-container" class="px-3 py-2 border-b border-slate-700/40 bg-nhdark-900/40">
+            <div class="flex items-center justify-between text-[10px] font-semibold mb-1">
+                <span id="lbl-progress-title" class="uppercase tracking-wider opacity-80">Progresso</span>
+                <span id="lbl-progress-value" class="text-nhyellow-500 font-bold">10% (1/10)</span>
+            </div>
+            <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div id="training-progress-bar" class="h-full bg-nhyellow-500 transition-all duration-300" style="width: 10%"></div>
             </div>
         </div>
         
@@ -1141,7 +1153,7 @@ body.theme-light .nh-machinery-pan {
                 <!-- Pie de la Diapositiva -->
                 <footer class="mt-4 border-t border-slate-700/40 pt-3 flex flex-wrap items-center justify-between text-xs gap-4 relative z-10">
                     <div class="flex items-center space-x-2 opacity-80 font-medium">
-                        <span>Desarrollo de Red NHCE</span>
+                        <span id="lbl-slide-footer-brand">Desarrollo de Red NHCE</span>
                         <span>•</span>
                         <span class="font-bold">Portal CNH 360</span>
                     </div>
@@ -1278,6 +1290,11 @@ body.theme-light .nh-machinery-pan {
             slideAudioBtn: 'Áudio Explicativo',
             copyBtn: 'Copiar',
             logoutBtn: 'Sair',
+            progressLabel: 'Progresso',
+            footerBrand: 'Desenvolvimento de Rede NHCE',
+            helpDeskTag: 'MESA DE AJUDA & COORDENAÇÃO',
+            helpDeskTitle: 'Desenvolvimento de Rede NHCE',
+            helpDeskSub: 'Suporte Técnico Operacional do Plano Anual de Negócios',
             chatTitle: 'Assistente Virtual PAN NHCE',
             chatSub: 'Inteligência de Resposta Operacional',
             chatInputPlaceholder: 'Digite sua dúvida (ex: como solicitar acesso, login...)',
@@ -1295,6 +1312,11 @@ body.theme-light .nh-machinery-pan {
             slideAudioBtn: 'Audio Explanation',
             copyBtn: 'Copy',
             logoutBtn: 'Logout',
+            progressLabel: 'Progress',
+            footerBrand: 'Dealer Development NHCE',
+            helpDeskTag: 'HELP DESK & COORDINATION',
+            helpDeskTitle: 'Dealer Development NHCE',
+            helpDeskSub: 'Annual Business Plan Operational Support',
             chatTitle: 'NHCE PAN Virtual Assistant',
             chatSub: 'Operational Intelligence Assistant',
             chatInputPlaceholder: 'Type your question (e.g. how to request access, login...)',
@@ -1533,6 +1555,10 @@ body.theme-light .nh-machinery-pan {
         document.getElementById('lbl-slide-audio-btn').textContent = ui.slideAudioBtn;
         const logoutBtnEl = document.getElementById('lbl-training-logout');
         if (logoutBtnEl) { logoutBtnEl.textContent = ui.logoutBtn || (langCode === 'es' ? 'Salir' : langCode === 'pt' ? 'Sair' : 'Logout'); }
+        const footerBrandEl = document.getElementById('lbl-slide-footer-brand');
+        if (footerBrandEl) { footerBrandEl.textContent = ui.footerBrand || 'Desarrollo de Red NHCE'; }
+        const progressTitleEl = document.getElementById('lbl-progress-title');
+        if (progressTitleEl) { progressTitleEl.textContent = ui.progressLabel || (langCode === 'es' ? 'Progreso' : langCode === 'pt' ? 'Progresso' : 'Progress'); }
 
         // Actualizar Chatbot UI
         document.getElementById('chat-header-title').textContent = ui.chatTitle;
@@ -1888,11 +1914,51 @@ body.theme-light .nh-machinery-pan {
     window.toggleMobileMenu = toggleMobileMenu;
     window.closeMobileMenu = closeMobileMenu;
 
+    function getProgressStorageKey() {
+        const uid = window.currentPanUserId || 'guest';
+        return `nh_pan_progress_${uid}`;
+    }
+
+    function loadSavedProgress() {
+        try {
+            const raw = localStorage.getItem(getProgressStorageKey());
+            if (!raw) return { lastStep: 0, completedSteps: [] };
+            const parsed = JSON.parse(raw);
+            return {
+                lastStep: Number.isInteger(parsed.lastStep) ? parsed.lastStep : 0,
+                completedSteps: Array.isArray(parsed.completedSteps) ? parsed.completedSteps : []
+            };
+        } catch (e) {
+            return { lastStep: 0, completedSteps: [] };
+        }
+    }
+
+    function saveStepProgress(stepIndex, totalSlides) {
+        try {
+            const state = loadSavedProgress();
+            state.lastStep = stepIndex;
+            if (!state.completedSteps.includes(stepIndex)) {
+                state.completedSteps.push(stepIndex);
+            }
+            localStorage.setItem(getProgressStorageKey(), JSON.stringify(state));
+            renderProgressBar(state.completedSteps.length, totalSlides);
+        } catch (e) {}
+    }
+
+    function renderProgressBar(completedCount, totalSlides) {
+        const pct = totalSlides > 0 ? Math.min(100, Math.round((completedCount / totalSlides) * 100)) : 0;
+        const bar = document.getElementById('training-progress-bar');
+        const val = document.getElementById('lbl-progress-value');
+        if (bar) bar.style.width = `${pct}%`;
+        if (val) val.textContent = `${pct}% (${completedCount}/${totalSlides})`;
+    }
+
     function selectStep(index) {
         closeMobileMenu();
         const slides = slideDataMultilingual[currentLang];
         if (index < 0 || index >= slides.length) return;
         currentStepIndex = index;
+        saveStepProgress(index, slides.length);
         
         const mainSection = document.getElementById('main-content-section');
         if (mainSection) mainSection.scrollTop = 0;
@@ -1935,9 +2001,9 @@ body.theme-light .nh-machinery-pan {
                         <i class="fa-solid fa-headset text-4xl"></i>
                     </div>
                     <div>
-                        <div class="text-xs font-black text-nhyellow-500 uppercase tracking-widest font-heading mb-1">MESA DE AYUDA & COORDINACIÓN</div>
-                        <h3 class="text-xl sm:text-2xl font-black font-heading">Desarrollo de Red NHCE</h3>
-                        <p class="text-xs opacity-80 font-medium mt-1">Soporte Técnico Operativo del Plan Anual de Negocios</p>
+                        <div class="text-xs font-black text-nhyellow-500 uppercase tracking-widest font-heading mb-1">${ui.helpDeskTag || 'MESA DE AYUDA & COORDINACIÓN'}</div>
+                        <h3 class="text-xl sm:text-2xl font-black font-heading">${ui.helpDeskTitle || 'Desarrollo de Red NHCE'}</h3>
+                        <p class="text-xs opacity-80 font-medium mt-1">${ui.helpDeskSub || 'Soporte Técnico Operativo del Plan Anual de Negocios'}</p>
                     </div>
                     <div class="w-full max-w-md nh-card-bg border border-nhyellow-500/30 rounded-xl p-4 flex items-center justify-between shadow-lg">
                         <div class="flex items-center space-x-3 truncate">
@@ -1999,8 +2065,15 @@ body.theme-light .nh-machinery-pan {
         }
 
         const isLightTheme = document.body.classList.contains('theme-light');
+        const progressState = loadSavedProgress();
+        renderProgressBar(progressState.completedSteps.length, slides.length);
         const menuItems = document.querySelectorAll('.menu-item-link');
         menuItems.forEach((item, idx) => {
+            const isDone = progressState.completedSteps.includes(idx);
+            const checkEl = item.querySelector('.step-done-check');
+            if (checkEl) {
+                checkEl.classList.toggle('hidden', !isDone);
+            }
             if (idx === currentStepIndex) {
                 item.className = "menu-item-link w-full text-left flex items-center justify-between p-3 rounded-xl bg-nhyellow-500 text-slate-950 font-black shadow-lg shadow-nhyellow-500/20 transition font-heading";
             } else {
@@ -2058,9 +2131,12 @@ body.theme-light .nh-machinery-pan {
                 <button type="button" class="menu-item-link w-full text-left flex items-center justify-between p-3 rounded-xl transition">
                     <div class="flex items-center space-x-3 truncate">
                         <i class="${iconClass} text-xs shrink-0"></i>
-                        <span class="text-xs uppercase tracking-wide truncate max-w-[170px] font-bold">${slide.title}</span>
+                        <span class="text-xs uppercase tracking-wide truncate max-w-[155px] font-bold">${slide.title}</span>
                     </div>
-                    <span class="text-[9px] opacity-70 font-mono shrink-0 ml-1">${slide.step}</span>
+                    <div class="flex items-center space-x-1.5 shrink-0 ml-1">
+                        <i class="step-done-check hidden fa-solid fa-circle-check text-[11px] text-emerald-400"></i>
+                        <span class="text-[9px] opacity-70 font-mono">${slide.step}</span>
+                    </div>
                 </button>
             `;
             navMenu.appendChild(item);
@@ -2074,10 +2150,17 @@ body.theme-light .nh-machinery-pan {
         renderChatChips();
         renderChatWelcome();
 
+        const progressTitleEl = document.getElementById('lbl-progress-title');
+        if (progressTitleEl) {
+            progressTitleEl.textContent = i18nUI[currentLang]?.progressLabel || (currentLang === 'es' ? 'Progreso' : currentLang === 'pt' ? 'Progresso' : 'Progress');
+        }
+
         if (preserveStep && currentStepIndex >= 0 && currentStepIndex < slides.length) {
             selectStep(currentStepIndex);
         } else {
-            selectStep(0);
+            const saved = loadSavedProgress();
+            const resumeStep = (saved.lastStep >= 0 && saved.lastStep < slides.length) ? saved.lastStep : 0;
+            selectStep(resumeStep);
         }
     }
 
@@ -2231,120 +2314,100 @@ body.theme-light .nh-machinery-pan {
 
 </div>
 
-<!-- MODAL DE RECUPERAÃ‡ÃƒO DE SENHA -->
-<!-- MODAL DE RECUPERAÃ‡ÃƒO E REDEFINIÃ‡ÃƒO DE SENHA -->
-
-<div id="modal-forgot-password" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden nh-fade-in">
-    <div class="w-full max-w-md nh-glass-card rounded-2xl p-6 sm:p-7 relative border border-nhyellow-500/30">
-        <button type="button" onclick="window.closeForgotPasswordModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+<!-- MODAL: RECUPERAÇÃO DE SENHA -->
+<div id="modal-forgot-password" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md nh-glass-card rounded-2xl p-6 border border-nhyellow-500/30 relative">
+        <button type="button" onclick="window.closeForgotPasswordModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
             <i class="fa-solid fa-xmark text-lg"></i>
         </button>
 
-        <!-- PASSO 1: IDENTIFICAÃ‡ÃƒO DO E-MAIL -->
-        <div id="forgot-step-1">
-            <div class="text-center mb-5">
-                <div class="w-12 h-12 mx-auto mb-2.5 rounded-xl bg-nhyellow-500/10 border border-nhyellow-500/30 flex items-center justify-center text-nhyellow-500 shadow-inner">
-                    <i class="fa-solid fa-key text-xl"></i>
-                </div>
-                <h3 class="text-lg font-bold font-heading text-white">RecuperaÃ§Ã£o de Senha</h3>
-                <p class="text-xs text-slate-400 mt-1">Informe seu e-mail corporativo cadastrado para redefinir sua senha.</p>
-            </div>
-
-            <div id="forgot-alert-1" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold border bg-rose-500/10 border-rose-500/30 text-rose-400 flex items-center space-x-2">
-                <i class="fa-solid fa-circle-exclamation flex-shrink-0"></i>
-                <span id="forgot-alert-1-msg"></span>
-            </div>
-
-            <form onsubmit="window.handleForgotIdentifySubmit(event)" class="space-y-4">
-                <div>
-                    <label for="forgot-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">E-mail Corporativo</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-regular fa-envelope text-sm"></i>
-                        </span>
-                        <input type="email" id="forgot-email" required
-                            class="nh-input w-full pl-10 pr-4 py-2.5 rounded-xl text-sm placeholder-slate-500"
-                            placeholder="seu.nome@concessionaria.com" autocomplete="email">
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-2 pt-2">
-                    <button type="button" onclick="window.closeForgotPasswordModal()" class="nh-btn-secondary flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Cancelar</button>
-                    <button type="submit" id="btn-forgot-verify" class="nh-btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-1 cursor-pointer">
-                        <span>AvanÃ§ar</span> <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
-                    </button>
-                </div>
-            </form>
+        <div class="w-12 h-12 rounded-xl bg-nhyellow-500/10 border border-nhyellow-500/30 flex items-center justify-center text-nhyellow-500 mb-4">
+            <i class="fa-solid fa-key text-xl"></i>
         </div>
 
-        <!-- PASSO 2: REDEFINIÃ‡ÃƒO DA NOVA SENHA -->
-        <div id="forgot-step-2" class="hidden">
-            <div class="text-center mb-5">
-                <div class="w-12 h-12 mx-auto mb-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-inner">
-                    <i class="fa-solid fa-shield-check text-xl"></i>
-                </div>
-                <h3 class="text-lg font-bold font-heading text-white">Criar Nova Senha</h3>
-                <p class="text-xs text-slate-400 mt-1">Redefinindo senha para: <br><span id="reset-target-email" class="font-mono text-nhyellow-500 font-semibold"></span></p>
+        <h3 class="text-lg font-bold font-heading text-white" data-i18n="forgotTitle">Recupera&ccedil;&atilde;o de Acesso Corporativo</h3>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="forgotDesc">
+            Digite seu e-mail corporativo para receber o link seguro de redefini&ccedil;&atilde;o de senha.
+        </p>
+
+        <form id="form-forgot-password" onsubmit="window.handleForgotPasswordSubmit(event)" class="mt-4 space-y-3">
+            <div>
+                <label for="forgot-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1" data-i18n="emailLabel">E-mail Corporativo</label>
+                <input type="email" id="forgot-email" required class="nh-input w-full px-3.5 py-2.5 rounded-xl text-sm placeholder-slate-500" placeholder="seu.nome@concessionaria.com" data-i18n-placeholder="emailPlaceholder" autocomplete="email">
             </div>
-
-            <div id="forgot-alert-2" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold border bg-rose-500/10 border-rose-500/30 text-rose-400 flex items-center space-x-2">
-                <i class="fa-solid fa-circle-exclamation flex-shrink-0"></i>
-                <span id="forgot-alert-2-msg"></span>
+            <div class="flex gap-2 pt-2">
+                <button type="button" onclick="window.closeForgotPasswordModal()" class="nh-btn-secondary flex-1 py-2.5 rounded-xl text-xs uppercase font-semibold" data-i18n="btnClose">Fechar</button>
+                <button type="submit" id="btn-forgot-submit" class="nh-btn-primary flex-1 py-2.5 rounded-xl text-xs uppercase font-bold" data-i18n="btnSendRecovery">Enviar Link de Recupera&ccedil;&atilde;o</button>
             </div>
-
-            <form onsubmit="window.handleForgotResetSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label for="reset-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nova Senha</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-solid fa-lock text-sm"></i>
-                        </span>
-                        <input type="password" id="reset-password" required minlength="8" oninput="window.checkResetPasswordStrength(this.value)"
-                            class="nh-input w-full pl-10 pr-10 py-2.5 rounded-xl text-sm placeholder-slate-500 font-mono"
-                            placeholder="MÃ­nimo 8 caracteres">
-                        <button type="button" onclick="window.togglePasswordVisibility('reset-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer">
-                            <i class="fa-regular fa-eye text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="reset-confirm" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Confirmar Nova Senha</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-solid fa-lock text-sm"></i>
-                        </span>
-                        <input type="password" id="reset-confirm" required minlength="8"
-                            class="nh-input w-full pl-10 pr-10 py-2.5 rounded-xl text-sm placeholder-slate-500 font-mono"
-                            placeholder="Repita sua nova senha">
-                        <button type="button" onclick="window.togglePasswordVisibility('reset-confirm', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer">
-                            <i class="fa-regular fa-eye text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Indicador de ForÃ§a de Senha -->
-                <div class="space-y-1 pt-0.5">
-                    <div class="flex items-center justify-between text-[11px] text-slate-400">
-                        <span>ForÃ§a da senha:</span>
-                        <span id="pwd-strength-reset-label" class="font-semibold text-slate-500">-</span>
-                    </div>
-                    <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden flex gap-1">
-                        <div id="bar-strength-reset-1" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
-                        <div id="bar-strength-reset-2" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
-                        <div id="bar-strength-reset-3" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-2 pt-2">
-                    <button type="button" onclick="window.backToForgotStep1()" class="nh-btn-secondary flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Voltar</button>
-                    <button type="submit" id="btn-forgot-submit" class="nh-btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Salvar Nova Senha</button>
-                </div>
-            </form>
-        </div>
+        </form>
     </div>
 </div>
 
+<!-- MODAL: RESET ADMINISTRATIVO DE SENHA (PAINEL ADM) -->
+<div id="modal-admin-reset-password" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden nh-fade-in">
+    <div class="w-full max-w-md nh-glass-card rounded-2xl p-6 sm:p-7 relative border border-nhyellow-500/30">
+        <button type="button" onclick="window.closeAdminResetModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="text-center mb-4">
+            <div class="w-12 h-12 mx-auto mb-2.5 rounded-xl bg-nhyellow-500/10 border border-nhyellow-500/30 flex items-center justify-center text-nhyellow-500 shadow-inner">
+                <i class="fa-solid fa-key text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold font-heading text-white flex items-center justify-center gap-1.5" data-i18n="modalResetTitle">
+                Resetar Senha
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">
+                <span data-i18n="modalResetSubtitle">Definir nova senha para:</span><br>
+                <span id="admin-reset-user-name" class="font-semibold text-nhyellow-500 text-sm"></span>
+            </p>
+        </div>
+
+        <div id="admin-reset-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold border bg-rose-500/10 border-rose-500/30 text-rose-400 flex items-center space-x-2">
+            <i class="fa-solid fa-circle-exclamation flex-shrink-0"></i>
+            <span id="admin-reset-alert-msg"></span>
+        </div>
+
+        <form onsubmit="window.handleAdminResetSubmit(event)" class="space-y-3.5">
+            <div>
+                <label for="admin-reset-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1" data-i18n="lblNewPassword">Nova Senha</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </span>
+                    <input type="password" id="admin-reset-password" required minlength="8" oninput="window.checkAdminResetPasswordStrength(this.value)"
+                        class="nh-input w-full pl-10 pr-10 py-2.5 rounded-xl text-sm placeholder-slate-500 font-mono"
+                        placeholder="M&iacute;nimo 8 caracteres" autocomplete="new-password">
+                    <button type="button" onclick="window.togglePasswordVisibility('admin-reset-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer">
+                        <i class="fa-regular fa-eye text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-1 pt-0.5">
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span data-i18n="pwdStrengthText">For&ccedil;a da senha:</span>
+                    <span id="pwd-strength-admin-reset-label" class="font-semibold text-slate-500">-</span>
+                </div>
+                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden flex gap-1">
+                    <div id="bar-strength-admin-reset-1" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
+                    <div id="bar-strength-admin-reset-2" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
+                    <div id="bar-strength-admin-reset-3" class="h-full w-1/3 bg-slate-700 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 flex items-start space-x-2">
+                <i class="fa-solid fa-circle-info text-nhyellow-500 mt-0.5 flex-shrink-0"></i>
+                <span data-i18n="lblResetNotice">Informe a nova senha ao usu&aacute;rio por outro canal (WhatsApp, telefone, Teams, etc.)</span>
+            </div>
+
+            <div class="flex items-center space-x-2 pt-2">
+                <button type="button" onclick="window.closeAdminResetModal()" class="nh-btn-secondary flex-1 py-2.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="btnResetCancel">Cancelar</button>
+                <button type="submit" id="btn-admin-reset-submit" class="nh-btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold cursor-pointer" data-i18n="btnResetConfirm">Resetar Senha</button>
+            </div>
+        </form>
+    </div>
+</div>
 <!-- Supabase JS Client & Plataforma Script -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-client.js"></script>

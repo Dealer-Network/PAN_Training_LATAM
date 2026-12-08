@@ -140,6 +140,23 @@ Como a plataforma é compatível com ambientes estáticos HTTPS e utiliza o SDK 
 
 ---
 
+## 7. 🛠️ Solução de Problemas: Projeto Supabase Pausado ou Erro de Conexão
+
+Caso os usuários e administradores não consigam fazer login (exibindo erro de conexão com o servidor de autenticação / `ERR_NAME_NOT_RESOLVED` para `tghzcprzjysrbdxhvdlu.supabase.co`):
+
+1. **Verificar se o projeto Supabase foi pausado por inatividade** (comum no plano gratuito após dias sem uso):
+   - Acesse o Dashboard do Supabase: [https://supabase.com/dashboard/project/tghzcprzjysrbdxhvdlu](https://supabase.com/dashboard/project/tghzcprzjysrbdxhvdlu).
+   - Se o projeto estiver com status **Paused**, clique em **Restore project** e aguarde alguns minutos até o banco e o DNS voltarem ao ar.
+2. **Conferir URLs de Autenticação e Redirecionamento (GitHub Pages)**:
+   - No Dashboard do Supabase, acesse **Authentication > URL Configuration**.
+   - **Site URL**: `https://dealer-network.github.io/PAN_Training_LATAM/`
+   - **Redirect URLs**: adicione `https://dealer-network.github.io/PAN_Training_LATAM/**`.
+3. **Caso o projeto tenha sido recriado com um novo Project ID**:
+   - Execute o script [`supabase_schema.sql`](supabase_schema.sql) no novo projeto.
+   - Atualize `SUPABASE_CONFIG.URL` e `SUPABASE_CONFIG.PUBLISHABLE_KEY` no arquivo [`js/supabase-client.js`](js/supabase-client.js) e faça o `git push` para o GitHub Pages.
+
+---
+
 ## 📩 Suporte e Governança
 - **Departamento**: Desenvolvimento de Rede NHCE (Dealer Network LATAM)
 - **E-mail de Suporte**: [dealerdevelopmentnhce@newholland.com](mailto:dealerdevelopmentnhce@newholland.com)

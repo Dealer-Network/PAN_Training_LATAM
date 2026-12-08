@@ -13,6 +13,22 @@
         PUBLISHABLE_KEY: 'sb_publishable_Ef2Rn59cywyibuxSupS5XQ_TMXNu3T1'
     };
 
+    function isNetworkOrOfflineError(err) {
+        const msg = String(err?.message || err || '').toLowerCase();
+        return msg.includes('failed to fetch') ||
+               msg.includes('networkerror') ||
+               msg.includes('load failed') ||
+               msg.includes('err_name_not_resolved') ||
+               msg.includes('fetch') && msg.includes('error');
+    }
+
+    function formatConnectionError(err) {
+        if (isNetworkOrOfflineError(err)) {
+            return 'Não foi possível conectar ao servidor de autenticação (Supabase). O serviço pode estar temporariamente pausado ou bloqueado pela rede. Contate dealerdevelopmentnhce@newholland.com.';
+        }
+        return err?.message || 'Erro inesperado de comunicação com o servidor.';
+    }
+
     let clientInstance = null;
 
     function getSupabase() {
@@ -53,22 +69,30 @@
             const cleanDealer = (dealership || '').trim();
             const cleanCargo = (cargo || roleTitle || '').trim();
 
-            const { data, error } = await sb.auth.signUp({
-                email: cleanEmail,
-                password: password,
-                options: {
-                    data: {
-                        full_name: cleanName,
-                        dealership: cleanDealer,
-                        cargo: cleanCargo,
-                        role: 'user',
-                        status: 'pending'
+            let data, error;
+            try {
+                const res = await sb.auth.signUp({
+                    email: cleanEmail,
+                    password: password,
+                    options: {
+                        emailRedirectTo: window.location.origin + window.location.pathname,
+                        data: {
+                            full_name: cleanName,
+                            dealership: cleanDealer,
+                            cargo: cleanCargo,
+                            role: 'user',
+                            status: 'pending'
+                        }
                     }
-                }
-            });
+                });
+                data = res.data;
+                error = res.error;
+            } catch (networkErr) {
+                return { success: false, isNetworkError: true, error: formatConnectionError(networkErr) };
+            }
 
             if (error) {
-                return { success: false, error: error.message };
+                return { success: false, isNetworkError: isNetworkOrOfflineError(error), error: formatConnectionError(error) };
             }
 
             const user = data.user;
@@ -114,12 +138,30 @@
 
             const cleanEmail = (email || '').trim().toLowerCase();
 
-            const { data, error } = await sb.auth.signInWithPassword({
-                email: cleanEmail,
-                password: password
-            });
+            let data, error;
+            try {
+                const res = await sb.auth.signInWithPassword({
+                    email: cleanEmail,
+                    password: password
+                });
+                data = res.data;
+                error = res.error;
+            } catch (networkErr) {
+                return {
+                    success: false,
+                    isNetworkError: true,
+                    error: formatConnectionError(networkErr)
+                };
+            }
 
             if (error) {
+                if (isNetworkOrOfflineError(error)) {
+                    return {
+                        success: false,
+                        isNetworkError: true,
+                        error: formatConnectionError(error)
+                    };
+                }
                 await this.recordLog({
                     userId: null,
                     email: cleanEmail,
@@ -443,23 +485,27 @@
             const cleanEmail = (email || '').trim().toLowerCase();
             const redirectTo = window.location.origin + window.location.pathname;
 
-            const { data, error } = await sb.auth.resetPasswordForEmail(cleanEmail, {
-                redirectTo: redirectTo
-            });
+            try {
+                const { data, error } = await sb.auth.resetPasswordForEmail(cleanEmail, {
+                    redirectTo: redirectTo
+                });
 
-            if (error) {
-                return { success: false, error: error.message };
+                if (error) {
+                    return { success: false, error: formatConnectionError(error) };
+                }
+
+                await this.recordLog({
+                    userId: null,
+                    email: cleanEmail,
+                    fullName: 'Solicitante',
+                    event: 'RECUPERACAO_SENHA',
+                    details: 'Link de recuperação de senha solicitado via e-mail.'
+                });
+
+                return { success: true, data };
+            } catch (networkErr) {
+                return { success: false, error: formatConnectionError(networkErr) };
             }
-
-            await this.recordLog({
-                userId: null,
-                email: cleanEmail,
-                fullName: 'Solicitante',
-                event: 'RECUPERACAO_SENHA',
-                details: 'Link de recuperação de senha solicitado via e-mail.'
-            });
-
-            return { success: true, data };
         },
 
         // 12. RESET ADMINISTRATIVO DE SENHA (VIA SUPABASE EDGE FUNCTION)
